@@ -1,10 +1,20 @@
 package entidades;
 
-public class pokedex {
+import org.hibernate.annotations.GeneratorType;
 
+import javax.persistence.*;
+
+@Entity
+@Table(name = "pokedex")
+public class pokedex {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
+    @Column(name = "nome")
     private String nome;
+    @Column(name = "peso")
     private double peso;
+    @Column(name = "misc")
     private String misc;
 
     public pokedex() {

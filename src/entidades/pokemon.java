@@ -1,22 +1,32 @@
 package entidades;
 
+import javax.persistence.*;
 import javax.xml.bind.annotation.XmlRootElement;
 import javax.xml.bind.annotation.XmlType;
 import java.io.Serializable;
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.util.Date;
 
 //Elemento raiz, el nombre que tendrá la
-
+@Entity
+@Table(name = "pokemon")
 public class pokemon implements Serializable {
 
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
+    @Column(name = "nome")
     private String nome;
-    private LocalDate nacemento;
+    @Column(name = "nacemento")
+    private Date nacemento;
+    @Column(name = "entradaPokedex")
     private int entradaPokedex;
+    @Column(name = "adestrador")
     private int adestrador;
 
-    public pokemon(String nome, LocalDate nacemento, int entradaPokedex, int adestrador) {
+    public pokemon(String nome, Date nacemento, int entradaPokedex, int adestrador) {
         this.nome = nome;
         this.nacemento = nacemento;
         this.entradaPokedex = entradaPokedex;
@@ -36,8 +46,9 @@ public class pokemon implements Serializable {
         this.nome = nome;
     }
 
-    public void setNacemento(LocalDate nacemento) {
+    public void setNacemento(Date nacemento) {
         this.nacemento = nacemento;
+        ;
     }
 
     public void setEntradaPokedex(int entradaPokedex) {
@@ -57,7 +68,7 @@ public class pokemon implements Serializable {
         return nome;
     }
 
-    public LocalDate getNacemento() {
+    public Date getNacemento() {
         return nacemento;
     }
 
